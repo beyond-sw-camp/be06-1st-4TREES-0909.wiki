@@ -98,7 +98,7 @@ CREATE TABLE `GROUP_BUY` (
 	`gpby_bid_enddate`	datetime	NULL,
 	`gpby_startdate`	datetime	NULL,
 	`gpby_enddate`	datetime	NULL,
-	`gpby_status`	varchar(10)	NOT  DEFAULT '입찰 대기' NULL	COMMENT '입찰 대기, 진행, 완료, 취소, 실패',
+	`gpby_status`	varchar(10)	NOT NULL  DEFAULT '입찰 대기'	COMMENT '입찰 대기, 진행, 완료, 취소, 실패',
 	`gpby_quantity`	int	NOT NULL,
 	`gpby_fin_enddate`	datetime	NULL	COMMENT '최종 협상까지 끝난 일시'
 ) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -115,12 +115,12 @@ CREATE TABLE `ORDER` (
 	`order_card_y_enddate`	varchar(2)	NOT NULL	COMMENT 'YY',
 	`order_card_m_enddate`	varchar(2)	NOT NULL	COMMENT 'MM',
 	`order_card_pwd`	varchar(4)	NOT NULL	COMMENT '4자리숫자',
-	`order_status`	varchar(10)	NOT DEFAULT '주문' NULL	COMMENT '주문, 취소, 완료',
+	`order_status`	        varchar(10)	NOT NULL        DEFAULT '주문' 	COMMENT '주문, 취소, 완료',
 	`order_startdate`	datetime	NOT NULL	DEFAULT CURRENT_TIMESTAMP,
 	`order_cancdate`	datetime	NULL,
-	`order_comdate`	datetime	NULL,
+	`order_comdate`	        datetime	NULL,
 	`delivery_number`	varchar(30)	NULL	COMMENT '발송시 입력됨',
-	`pay_status`	varchar(10)	NOT NULL	DEFAULT '대기'	COMMENT '대기, 완료, 실패, 취소'
+	`pay_status`	        varchar(10)	NOT NULL	DEFAULT '대기'	COMMENT '대기, 완료, 실패, 취소'
 ) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `FAVORITES` (
