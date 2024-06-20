@@ -32,7 +32,7 @@ CREATE TABLE `PRODUCT` (
 CREATE TABLE `COUPON` (
 	`coupon_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
 	`coupon_name`	varchar(30)	NOT NULL,
-	`coupon_ price`	int	NULL,
+	`coupon_price`	int	NULL,
 	`coupon_content`	text	NULL
 ) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
