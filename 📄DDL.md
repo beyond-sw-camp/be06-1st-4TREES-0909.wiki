@@ -16,7 +16,7 @@ CREATE TABLE `USER` (
 	`user_quitedate`	datetime	NULL,
 	`user_email_status`	boolean	NOT NULL	DEFAULT false	COMMENT 'T/F',
 	`user_phone_status`	boolean	NOT NULL	DEFAULT false	COMMENT 'T/F'
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `PRODUCT` (
 	`product_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
@@ -27,14 +27,14 @@ CREATE TABLE `PRODUCT` (
 	`product_regdate`	datetime	NULL	DEFAULT CURRENT_TIMESTAMP,
 	`product_modifydate`	datetime	NULL,
 	`product_status`	varchar(10)	NULL	DEFAULT '등록' COMMENT '등록, 삭제'
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `COUPON` (
 	`coupon_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
 	`coupon_name`	varchar(30)	NOT NULL,
 	`coupon_ price`	int	NULL,
 	`coupon_content`	text	NULL
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `BID` (
 	`bid_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
@@ -46,14 +46,14 @@ CREATE TABLE `BID` (
 	`bid_regdate`	datetime	NULL	DEFAULT CURRENT_TIMESTAMP,
 	`bid_deldate`	datetime	NULL,
 	`bid_modifydate`	datetime	NULL
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `ADDRESS` (
 	`address_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
 	`address_info`	varchar(50)	NULL,
 	`address_default`	boolean	NULL,
 	`user_idx`	bigint	NOT NULL
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `PAYMENT_METHOD` (
 	`payment_method_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
@@ -65,7 +65,7 @@ CREATE TABLE `PAYMENT_METHOD` (
 	`card_y_enddate`	varchar(2)	NOT NULL	COMMENT 'YY',
 	`card_m_enddate`	varchar(2)	NOT NULL	COMMENT 'MM',
 	`card_pwd` varchar(4)	NOT NULL	COMMENT '4자리숫자'
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `COMPANY` (
 	`company_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
@@ -86,7 +86,7 @@ CREATE TABLE `COMPANY` (
 	`company_quitedate`	datetime	NULL,
 	`company_email_status`	boolean	NOT NULL	DEFAULT false,
 	`company_phone_status`	boolean	NOT NULL	DEFAULT false
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `GROUP_BUY` (
 	`gpby_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
@@ -101,7 +101,7 @@ CREATE TABLE `GROUP_BUY` (
 	`gpby_status`	varchar(10)	NOT  DEFAULT '입찰 대기' NULL	COMMENT '입찰 대기, 진행, 완료, 취소, 실패',
 	`gpby_quantity`	int	NOT NULL,
 	`gpby_fin_enddate`	datetime	NULL	COMMENT '최종 협상까지 끝난 일시'
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `ORDER` (
 	`order_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
@@ -121,13 +121,13 @@ CREATE TABLE `ORDER` (
 	`order_comdate`	datetime	NULL,
 	`delivery_number`	varchar(30)	NULL	COMMENT '발송시 입력됨',
 	`pay_status`	varchar(10)	NOT NULL	DEFAULT '대기'	COMMENT '대기, 완료, 실패, 취소'
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `FAVORITES` (
 	`fav_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
 	`gpby_idx`	bigint	NOT NULL,
 	`user_idx`	bigint	NOT NULL
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `QnA` (
 	`qna_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
@@ -138,7 +138,7 @@ CREATE TABLE `QnA` (
 	`qna_write_date`	datetime	NULL	DEFAULT CURRENT_TIMESTAMP,
 	`qna_answer`	varchar(100)	NULL,
 	`qna_answer_date`	datetime	NULL
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `COMPANY_INFO` (
 	`com_info_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
@@ -147,7 +147,7 @@ CREATE TABLE `COMPANY_INFO` (
 	`com_info_type`	varchar(20)	NULL,
 	`com_info_intro`	text	NULL,
 	`company_idx`	bigint	NOT NULL
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `USER_COUPON` (
 	`user_coupon_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
@@ -156,42 +156,42 @@ CREATE TABLE `USER_COUPON` (
 	`coupon_status`	varchar(20)	NULL	DEFAULT 0,
 	`user_idx`	bigint	NOT NULL,
 	`coupon_idx`	bigint	NOT NULL
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `CATEGORY` (
 	`category_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
 	`category_name`	varchar(30)	NOT NULL
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `PRODUCT_IMG` (
 	`prodcut_img_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
 	`product_img_path`	varchar(255)	NULL,
 	`product_idx`	bigint	NOT NULL
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `EMAIL_AUTH` (
 	`auth_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
 	`user_idx`	bigint	NOT NULL,
 	`auth_code`	varchar(50)	NULL
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `COMPANY_EMAIL_AUTH` (
 	`auth_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
 	`company_idx`	bigint	NOT NULL,
 	`auth_code`	varchar(50)	NULL
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `PHONE_AUTH` (
 	`auth_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
 	`user_idx`	bigint	NOT NULL,
 	`auth_code`	int(6)	NULL
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `COMPANY_PHONE_AUTH` (
 	`auth_idx`	bigint	NOT NULL PRIMARY KEY auto_increment,
 	`company_idx`	bigint	NOT NULL,
 	`auth_code`	int(6)	NULL
-) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;;
+) CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 ALTER TABLE `PRODUCT` ADD CONSTRAINT `FK_COMPANY_INFO_TO_PRODUCT_1` FOREIGN KEY (
 	`company_idx`
